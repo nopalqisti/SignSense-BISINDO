@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISINDO Real-time Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="nav-content">
+            <div class="logo">BISINDO DETECTOR</div>
+            <div class="status-indicator">
+                <span class="dot"></span> Live
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="layout-grid">
+            <!-- Left Column: Video Feed -->
+            <div class="video-section">
+                <div class="product-mockup-card">
+                    <img src="{{ url_for('video_feed') }}" id="video-stream" alt="Video Stream">
+                    <div class="video-overlay" id="overlay-prediction" style="display: none;">
+                        <span id="overlay-label">A</span>
+                        <span id="overlay-conf">98%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Info & Controls -->
+            <div class="info-section">
+                <!-- Status Card -->
+                <div class="feature-card">
+                    <h2 class="eyebrow">STATUS DETEKSI</h2>
+                    <div class="mode-selector">
+                        <button class="pricing-tab-selected" id="btn-mode-letter" onclick="changeMode('letter')">Huruf /
+                            Angka</button>
+                        <button class="pricing-tab-default" id="btn-mode-word"
+                            onclick="changeMode('word')">Kata</button>
+                    </div>
+
+                    <div class="prediction-box">
+                        <div class="prediction-label">Prediksi Saat Ini</div>
+                        <div class="prediction-value" id="current-prediction">-</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidence-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hasil Card -->
+                <div class="feature-card">
+                    <h2 class="eyebrow">HASIL TEKS</h2>
+
+                    <div class="text-group">
+                        <div class="text-label">Kata berjalan:</div>
+                        <div class="text-value highlight" id="current-word">-</div>
+                    </div>
+
+                    <div class="text-group">
+                        <div class="text-label">Kalimat:</div>
+                        <div class="text-value" id="history">-</div>
+                    </div>
+                </div>
+
+                <!-- Controls Card -->
+                <div class="feature-card controls-card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md);">
+                        <h2 class="eyebrow" style="margin-bottom: 0;">KONTROL</h2>
+                        <div class="toggle-container">
+                            <span class="toggle-label">Auto-Confirm</span>
+                            <label class="switch">
+                                <input type="checkbox" id="auto-confirm-toggle" onchange="toggleAutoConfirm()">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="dwell-progress-container" id="dwell-progress-container" style="display: none;">
+                        <div class="dwell-label">Dwell Time (Menahan Isyarat)</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="dwell-fill"
+                                style="width: 0%; background-color: var(--color-fin-orange);"></div>
+                        </div>
+                    </div>
+
+                    <div class="button-grid" style="margin-top: var(--spacing-sm);">
+                        <button class="button-primary" onclick="sendAction('space')">Tambah (Spasi)</button>
+                        <button class="button-secondary" onclick="sendAction('confirm')">Selesai (Enter)</button>
+                        <button class="button-secondary" onclick="sendAction('backspace')">Hapus Huruf</button>
+                        <button class="button-tertiary" onclick="sendAction('clear')">Clear Semua</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

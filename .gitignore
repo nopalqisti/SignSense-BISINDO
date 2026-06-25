@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+env/
+.env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Dataset & Data (terlalu besar untuk GitHub, upload ke Google Drive/Kaggle)
+dataset/
+data/
+
+# Trained Models (bisa di-share terpisah)
+models/
+
+# Output
+output/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
